@@ -27,7 +27,9 @@ pub struct Package {
     pub name: String,
     pub version: String,
     pub file: String,
-    pub sha256: String,
+    /// Identifies the files in the package, whatever archive they come in. clins-packages computes
+    /// and checks it; its README has a command to compute it by hand.
+    pub contents_sha256: String,
     pub source: String,
 }
 

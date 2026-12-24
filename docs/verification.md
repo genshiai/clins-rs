@@ -83,3 +83,13 @@ and normalized diagnostic location differences are reported separately. See the
 scope and limitations. A subsequent [146-case upstream audit](audits/2026-11-19-validation-audit.ja.md)
 executed the supported-configuration subset and found confirmed gaps; the remaining
 452 R4 JSON candidates requiring additional settings have not yet been run.
+
+## Package pinning after v0.1.0-alpha.2
+
+The lock pins the contents of each package instead of the bytes of its tgz, because a provider
+rebuilt two packages under the same version without changing a definition
+([what is checked](../crates/packages/README.md)). In the lock, reports, `/capabilities` and
+exported definition bundles, a package's `sha256` is now `contents_sha256`. Locks and bundles in
+the alpha.2 form are refused: use the lock in this repository and export the bundle again.
+Published alpha.2 artifacts are unchanged; on a machine without the earlier files, their
+`prepare` stops at the rebuilt packages. A new release is required to distribute the new behavior.

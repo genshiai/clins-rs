@@ -70,11 +70,12 @@ def main():
     args = parser.parse_args()
     if hashlib.sha256(args.validator.read_bytes()).hexdigest() != REFERENCE_SHA256:
         parser.error("reference jar must be the pinned, unmodified HL7 validator 7.0.6")
-    lock = json.loads((ROOT / "clins-packages.lock.json").read_text())
-    for package in lock["packages"]:
-        actual = hashlib.sha256((ROOT / package["file"]).read_bytes()).hexdigest()
-        if actual != package["sha256"]:
-            parser.error("public package checksum mismatch: " + package["name"])
+    lock_path = ROOT / "clins-packages.lock.json"
+    lock = json.loads(lock_path.read_text())
+    # clins loads only packages that match the lock; Java is given the same files below.
+    check = [str(args.clins.resolve()), "--packages", str(lock_path), "export-definitions"]
+    if subprocess.run(check, stdout=subprocess.DEVNULL, cwd=ROOT).returncode:
+        parser.error("public packages do not match the lock")
     with tempfile.TemporaryDirectory(prefix="clins-reference-") as directory:
         directory = Path(directory)
         cases = []
@@ -117,7 +118,7 @@ def main():
             outcomes[Path(filename).name] = resource
         results = []
         for path, expected in cases:
-            result = subprocess.run([str(args.clins.resolve()), "--packages", str(ROOT / "clins-packages.lock.json"), "validate", str(path)], capture_output=True, text=True, cwd=ROOT)
+            result = subprocess.run([str(args.clins.resolve()), "--packages", str(lock_path), "validate", str(path)], capture_output=True, text=True, cwd=ROOT)
             native = json.loads(result.stdout)
             typ = json.loads(path.read_text())["resourceType"]
             results.append(compare_case(path.stem, expected, native, outcomes[path.name], typ))

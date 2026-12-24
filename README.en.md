@@ -55,6 +55,10 @@ target/release/clins --packages clins-packages.lock.json validate crates/core/te
 target/release/clins --packages clins-packages.lock.json serve --bind 127.0.0.1:8091
 ```
 
+Packages are compared with the lockfile by their contents: a provider's rebuild of the same version
+passes as long as every definition is the same, and any changed definition stops. See
+[clins-packages](crates/packages/README.md) for what is checked and what to do when it stops.
+
 CLI exit codes: **0 valid, 1 invalid, 2 input/operational error, 3 incomplete**.
 Stdin is supported; `--profile CANONICAL` selects an additional profile.
 `--definition path.json` can load operator-selected local R4 definitions instead of packages.

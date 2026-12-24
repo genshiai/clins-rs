@@ -22,7 +22,7 @@ clins-rsのKotlin SDKは、UniFFI/JNA経由でRust Coreを呼ぶ構成です。
 `scripts/compare-reference.py` は、次の条件で実行します。
 
 - Java Validator **7.0.6**、jarのSHA-256を固定して照合。
-- clins-rs側のR4・JP Core・用語・CLINSの4パッケージを版とSHA-256で確認。
+- clins-rs側のR4・JP Core・用語・CLINSの4パッケージを版と中身のSHA-256で確認。
 - 患者URLへの取得機能・HTTPアクセス・用語サーバーへの通信を無効化。
 - 本リポジトリの架空正常例8件と、その異常変異8件を双方に渡す。
 - 期待する判定と、Java側のerror/fatalの有無を比較する。

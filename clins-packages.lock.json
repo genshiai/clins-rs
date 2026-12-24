@@ -5,28 +5,28 @@
       "version": "4.0.1",
       "file": "data/fhir/hl7.fhir.r4.core-4.0.1.tgz",
       "source": "https://packages.fhir.org/hl7.fhir.r4.core/4.0.1",
-      "sha256": "ebd7731df7d36b5b7d39d5fb6c9d77b44bb7fe5742f1a2e87f164738c3289d44"
+      "contents_sha256": "a753677ad3486412cfed670e0f86f00bd44c81599282cec1f455494e4f5266fc"
     },
     {
       "name": "jp-core.r4",
       "version": "1.1.2-clins",
       "file": "data/fhir/jp-core.r4-1.1.2-clins.tgz",
       "source": "https://jpfhir.jp/fhir/core/1.1.2-clins/jp-core.r4-1.1.2-clins.tgz",
-      "sha256": "ee8721d5127f73d6ddd97acd7ab11af3defe8187f2b84cc55ea00f2425245493"
+      "contents_sha256": "132b521a056c681dfa631c27c433ba8ed08f20e425d3802363f5dcfd03d90ca2"
     },
     {
       "name": "jpfhir-terminology",
       "version": "2.2610.0",
       "file": "data/fhir/jpfhir-terminology.r4-2.2610.0.tgz",
       "source": "https://jpfhir.jp/fhir/core/terminology/jpfhir-terminology.r4-2.2610.0.tgz",
-      "sha256": "0033a90998ce295b367941bcb477bee47542134a5162d5107f416ae41a239a04"
+      "contents_sha256": "e738bf07e8151666bf04070339bb480008d9955c574e05cd0b3b14c028aa4a29"
     },
     {
       "name": "jp-eCSCLINS.r4",
       "version": "1.13.0",
       "file": "data/fhir/jp-eCSCLINS.r4-1.13.0.tgz",
       "source": "https://jpfhir.jp/fhir/clins/pkghistory/jp-eCSCLINS.r4-1.13.0.tgz",
-      "sha256": "235dd43e608beb6118eedc5d02b21f94bf870c58e2eaa47190dd1a0fbbd2ac5d"
+      "contents_sha256": "b8e6f7802ea5d4cbd71de15d96d0237a3fe33028a0cad1e963abec856c4d27cd"
     }
   ],
   "fixtures": [

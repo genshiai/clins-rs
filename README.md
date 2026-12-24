@@ -54,6 +54,10 @@ target/release/clins --packages clins-packages.lock.json prepare
 target/release/clins --packages clins-packages.lock.json validate crates/core/tests/fixtures/patient.json
 ```
 
+`prepare` も検証も、規格パッケージの中身を [ロックファイル](clins-packages.lock.json) と照合します。
+提供元が同じ版のまま作り直しても、定義が同じなら止まりません。定義が1バイトでも変われば止まります。
+照合の内容と、止まったときの手順は [clins-packages](crates/packages/README.md) に記載しています。
+
 出力はJSON形式の検証レポートです。`outcome.issue` に問題の内容と対象箇所が入ります。
 
 | status | 意味 | アプリケーションでの扱い |
@@ -164,7 +168,7 @@ Kotlin/JVM版は通常どおりJVMとRustのネイティブライブラリを使
 | [FHIR/fhir-test-cases](https://github.com/FHIR/fhir-test-cases) | 複数のFHIR実装で共有する試験データ・期待結果。R4 JSONの146ケースを監査に利用 | [Apache-2.0](https://github.com/FHIR/fhir-test-cases/blob/2cfcc672d39fe85dcf358106969cf63e185fd926/LICENSE.txt)。出典・LICENSE・SHA-256を保持。追加設定を要する452ケースは未実行 |
 | [Helios / helios-fhir-validator 0.2.7](https://crates.io/crates/helios-fhir-validator/0.2.7) | 内部の構造検証・スキーマ変換などの元となるRust実装 | MIT。改変したソースを取り込み、[元のライセンス](LICENSES/Helios-MIT.txt)と[出典](THIRD_PARTY_NOTICES.md)を保持 |
 | [OctoFHIR FHIRPath 0.5.10](https://docs.rs/octofhir-fhirpath/0.5.10/) / [FHIRSchema 0.3.42](https://docs.rs/octofhir-fhirschema/0.3.42/) | RustのFHIRPath評価器・R4型モデル | crateとして利用。固定した依存関係のライセンスは [一覧](THIRD_PARTY_LICENSES.txt) を参照 |
-| [JP Core / JP-CLINSと公式Validationガイド](https://jpfhir.jp/fhir/clins/igv1/validationGuide.html) | 日本向けの規格定義・用語・公式の検証手順 | 各提供元の条件に従う。版とSHA-256を [ロックファイル](clins-packages.lock.json) に固定 |
+| [JP Core / JP-CLINSと公式Validationガイド](https://jpfhir.jp/fhir/clins/igv1/validationGuide.html) | 日本向けの規格定義・用語・公式の検証手順 | 各提供元の条件に従う。版と中身のSHA-256を [ロックファイル](clins-packages.lock.json) に固定 |
 
 Java Validator 7.0.6との比較は [compare-reference.py](scripts/compare-reference.py) で実行できます。
 現在の比較対象は本プロジェクトの架空正常例8件・異常例8件です。

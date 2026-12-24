@@ -21,3 +21,7 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal
 [profile.release]
 lto = "thin"
 strip = "debuginfo"
+
+# Every load of the packages hashes 138 MB of definitions; unoptimized, that alone takes seconds.
+[profile.dev.package.sha2]
+opt-level = 3

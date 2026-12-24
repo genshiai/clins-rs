@@ -18,7 +18,8 @@ fn main() -> anyhow::Result<()> {
         .filter(|p| p["file"].as_str().is_some())
     {
         let file = std::fs::File::open(root.join(package["file"].as_str().unwrap()))?;
-        let mut archive = tar::Archive::new(flate2::read::GzDecoder::new(file));
+        // Read as the validator does: all gzip members.
+        let mut archive = tar::Archive::new(flate2::read::MultiGzDecoder::new(file));
         for entry in archive.entries()? {
             let mut entry = entry?;
             if !entry.path()?.to_string_lossy().ends_with(".json") {

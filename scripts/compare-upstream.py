@@ -151,8 +151,6 @@ def run(args):
         raise ValueError("reference jar checksum mismatch")
     package_lock = json.loads((ROOT / "clins-packages.lock.json").read_text())
     core = next(p.copy() for p in package_lock["packages"] if p["name"] == "hl7.fhir.r4.core")
-    if sha((ROOT / core["file"]).read_bytes()) != core["sha256"]:
-        raise ValueError("R4 package checksum mismatch")
     core["file"] = str(ROOT / core["file"])
     run_dir = ROOT / "data/upstream-audit"
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -160,6 +158,7 @@ def run(args):
     core_lock.write_text(json.dumps(dict(packages=[core])))
     definitions = run_dir / "r4-definitions.json"
     with definitions.open("w") as output:
+        # Fails unless the package matches the lock.
         subprocess.run([str(args.clins.resolve()), "--packages", str(core_lock), "export-definitions"], stdout=output, check=True)
     cases = lock["selected"]
     output = run_dir / "java-outcomes.json"
